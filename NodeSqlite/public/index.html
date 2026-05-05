@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Node + SQLite3 (Artistes)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>Exemple b�sic: SQLite3 amb Node</h1>
+      <p>Aquest exemple nom�s treballa amb artistes.</p>
+      <p>Si la base de dades est� buida, es creen dos artistes inicials.</p>
+    </section>
+
+    <section class="card">
+      <h2>1) Afegir artista</h2>
+      <form id="artist-form">
+        <div>
+          <label for="artist-name">Nom de l'artista</label>
+          <input id="artist-name" name="name" required />
+        </div>
+        <div>
+          <button type="submit">Desar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>2) Consultar artistes</h2>
+      <div class="row">
+        <button id="load-btn" type="button" class="btn-small">Carregar artistes</button>
+      </div>
+      <p id="artist-output">Prem "Carregar artistes" per veure dades.</p>
+    </section>
+    <!-- 2) MODIFICAR I ELIMINAR ARTISTES-->
+    <section class="card">
+      <h2>2) Modificar o Eliminar Artista</h2>
+      <form id="artist-modify-form">
+        <div>
+          <label for="mod-artist-id">ID de l'artista:</label>
+          <input type="number" id="mod-artist-id" required />
+          <input id="mod-artist-name" placeholder="Nou nom" required />
+          <button type="submit">Modificar nom</button>
+        </div>
+      </form>
+      <hr />
+      <form id="artist-delete-form">
+        <div>
+          <label for="del-artist-id">ID a eliminar:</label>
+          <input type="number" id="del-artist-id" required />
+          <button type="submit" style="background-color: #d9534f; color: white;">Eliminar artista</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3) ÀLBUMS -->
+    <section class="card">
+      <h2>3) Gestió d'Àlbums</h2>
+      <form id="album-form">
+        <div>
+          <label for="album-artist-select">Artista:</label>
+          <select id="album-artist-select" required>
+            <option value="">-- Selecciona Artista --</option>
+          </select>
+        </div>
+        <div>
+          <label for="album-name">Nom de l'àlbum:</label>
+          <input id="album-name" required />
+        </div>
+        <button type="submit">Desar àlbum</button>
+      </form>
+      <div class="row" style="margin-top: 15px;">
+        <button id="load-albums-btn" type="button" class="btn-small">Carregar àlbums</button>
+      </div>
+      <pre id="album-output" style="background: #f4f4f4; padding: 10px; margin-top: 10px; font-size: 0.85em;">Resultat d'àlbums...</pre>
+    </section>
+
+    <!-- 4) CANÇONS -->
+    <section class="card">
+      <h2>4) Gestió de Cançons</h2>
+      <form id="song-form">
+        <div>
+          <label for="song-artist-select">Filtre Artista:</label>
+          <select id="song-artist-select">
+            <option value="">-- Selecciona Artista --</option>
+          </select>
+        </div>
+        <div>
+          <label for="song-album-select">Àlbum:</label>
+          <select id="song-album-select" required>
+            <option value="">-- Selecciona Àlbum --</option>
+          </select>
+        </div>
+        <div>
+          <label for="song-name">Nom de la cançó:</label>
+          <input id="song-name" required />
+        </div>
+        <button type="submit">Desar cançó</button>
+      </form>
+      <div class="row" style="margin-top: 15px;">
+        <button id="load-songs-btn" type="button" class="btn-small">Carregar cançons</button>
+      </div>
+      <pre id="song-output" style="background: #f4f4f4; padding: 10px; margin-top: 10px; font-size: 0.85em;">Resultat de cançons...</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
